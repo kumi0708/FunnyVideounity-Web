@@ -333,6 +333,12 @@
     if (event.key === 'Escape') setPanel(false);
   });
 
+  const previewParams = new URLSearchParams(window.location.search);
+  if (previewParams.get('demo') === '1') {
+    startDemo();
+    if (previewParams.get('panel') === '1') setPanel(true);
+  }
+
   window.addEventListener('beforeunload', () => {
     state.running = false;
     state.stream?.getTracks().forEach((track) => track.stop());

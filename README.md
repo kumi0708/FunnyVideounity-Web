@@ -1,6 +1,18 @@
+<div align="center">
+
 # Funny Videounity — Web Edition
 
-ブラウザのカメラ映像から人物を切り抜き、その瞬間の姿を何枚も複製して、画面の手前へパタパタと倒すカメラエフェクトです。
+[![Funny Videounityの起動画面](docs/assets/landing.png)](https://kumi0708.github.io/FunnyVideounity-Web/)
+
+**カメラから人物を切り抜き、撮影した瞬間の姿を手前へパタパタ倒すWebエフェクト。**
+
+[日本語](README.md) ・ [English](README_EN.md)
+
+[![GitHub Pages](https://img.shields.io/badge/PLAY-GitHub%20Pages-ff5a26?style=for-the-badge&logo=github)](https://kumi0708.github.io/FunnyVideounity-Web/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-f7df1e?style=for-the-badge&logo=javascript&logoColor=111)](app.js)
+[![MediaPipe](https://img.shields.io/badge/AI-MediaPipe-00a7e1?style=for-the-badge&logo=google)](https://developers.google.com/mediapipe)
+
+</div>
 
 Unity版の [FunnyVideounity202406](https://github.com/kumi0708/FunnyVideounity202406) と、Qiita記事「[面白動画の仕組みを作っちゃお！](https://qiita.com/kumi0708/items/c77b5f5f0bcc6fa32ae2)」の仕組みをWebブラウザ向けに再構成しています。
 
@@ -15,22 +27,22 @@ Unity版の [FunnyVideounity202406](https://github.com/kumi0708/FunnyVideounity2
 - カメラを使わずに動きを確認できるデモモード
 - PC・スマートフォンの画面サイズに対応
 
+## スクリーンショット
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/demo.png" alt="人物レイヤーが倒れるデモ画面"></td>
+    <td width="50%"><img src="docs/assets/settings.png" alt="エフェクトの設定パネル"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>パタパタする人物スナップショット</b></td>
+    <td align="center"><b>リアルタイム設定パネル</b></td>
+  </tr>
+</table>
+
 ## 処理の流れ
 
-```mermaid
-flowchart LR
-    A[Webカメラ] --> B[getUserMedia]
-    B --> C[video要素]
-    C --> D[MediaPipe<br>Selfie Segmentation]
-    D --> E[人物マスク]
-    C --> F[背景Canvas]
-    C --> G[人物切り抜きCanvas]
-    E --> G
-    G --> H[生成時に静止画コピー]
-    H --> I[複製Canvasレイヤー]
-    I --> J[CSS 3D rotateX]
-    J --> K[180度で破棄]
-```
+[![Funny Videounityの技術構成図](docs/assets/architecture.png)](docs/assets/architecture.svg)
 
 ### カメラ映像の取得
 
@@ -169,10 +181,12 @@ python3 -m http.server 4173
 
 ```text
 FunnyVideounity-Web/
+├── docs/assets/ # README用のスクリーンショットと構成図
 ├── index.html   # 画面構造とMediaPipeの読み込み
 ├── styles.css   # UI、描画階層、CSS 3D表現
 ├── app.js       # カメラ、人物切り抜き、静止画生成、アニメーション
-└── README.md    # プロジェクトの説明
+├── README.md    # 日本語ドキュメント
+└── README_EN.md # 英語ドキュメント
 ```
 
 ## 対応環境と注意点
